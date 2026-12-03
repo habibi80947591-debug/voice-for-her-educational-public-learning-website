@@ -82,7 +82,7 @@ html[data-theme="dark"] .cta-band{background:#1a3b30}
 /* Accessibility pass: consistent contrast for portal controls and both themes */
 .btn:focus-visible,.mini-neutral:focus-visible,.mini-approve:focus-visible,.mini-reject:focus-visible,
 .theme-toggle:focus-visible,.field input:focus-visible,.field textarea:focus-visible,.field select:focus-visible{
-   outline:3px solid #d6ad69;outline-offset:2px
+  outline:3px solid #d6ad69;outline-offset:2px
 }
 .portal-layout{min-height:100vh;background:#f5f7f5;color:#23352d}
 .portal-main{background:#f5f7f5;min-width:0}
@@ -156,95 +156,3 @@ html[data-theme="dark"] .empty-cell,html[data-theme="dark"] .empty-state{color:#
 @media(max-width:900px){.student-create-layout{grid-template-columns:1fr}.student-create-layout>.table-card{width:100%}}
 
 
-/* Final dark-mode contrast correction: administrator and student portal surfaces */
-html[data-theme="dark"] .portal-page-title h1,
-html[data-theme="dark"] .portal-section > h2,
-html[data-theme="dark"] .portal-section-heading h2 {
-  color: #f0f6f2;
-}
-html[data-theme="dark"] .portal-page-title .eyebrow,
-html[data-theme="dark"] .portal-page-title p {
-  color: #bdcec3;
-}
-html[data-theme="dark"] .stat-card {
-  background: #202f27;
-  border: 1px solid #3b5145;
-  color: #edf5ef;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .16);
-}
-html[data-theme="dark"] .stat-card > span {
-  background: #30483a;
-  color: #c6ead3;
-}
-html[data-theme="dark"] .stat-card small {
-  color: #c0d0c6;
-}
-html[data-theme="dark"] .stat-card strong {
-  color: #f4f8f5;
-}
-html[data-theme="dark"] .dashboard-welcome {
-  background: linear-gradient(120deg, #1b4937, #245b45);
-  color: #f5faf6;
-  border: 1px solid #3d7058;
-}
-html[data-theme="dark"] .dashboard-welcome h2 {
-  color: #f5faf6;
-}
-html[data-theme="dark"] .dashboard-welcome p {
-  color: #d1e2d7;
-}
-html[data-theme="dark"] .quick-grid a {
-  background: #202f27;
-  border-color: #3b5145;
-  color: #eaf3ed;
-}
-html[data-theme="dark"] .quick-grid a > svg {
-  color: #b9dfc7;
-}
-html[data-theme="dark"] .quick-grid small {
-  color: #b9cbbf;
-}
-html[data-theme="dark"] .portal-top-right,
-html[data-theme="dark"] .portal-top-right b {
-  color: #e6efe9;
-}
-html[data-theme="dark"] .icon-button {
-  background: #2a3b31;
-  color: #e5f0e8;
-  border: 1px solid #40564a;
-}
-html[data-theme="dark"] .loading {
-  color: #bdcec3;
-}
-
-/* Ensure readable portal form controls and select menus in dark mode */
-html[data-theme="dark"] .field input,
-html[data-theme="dark"] .field textarea,
-html[data-theme="dark"] .field select,
-html[data-theme="dark"] .form-card input[type="file"] {
-  color: #edf5ef;
-  background: #17231d;
-  border-color: #465d50;
-}
-html[data-theme="dark"] .field select option {
-  color: #edf5ef;
-  background: #17231d;
-}
-html[data-theme="dark"] .field label,
-html[data-theme="dark"] .form-card .field > small {
-  color: #c5d4ca;
-}
-html[data-theme="dark"] .table-card th,
-html[data-theme="dark"] .table-card td {
-  color: #e8f1eb;
-}
-html[data-theme="dark"] .table-card td small {
-  color: #bdcec3;
-}
-
-@media (max-width: 700px) {
-  html[data-theme="dark"] .nav-links {
-    background: #17231d;
-    border-color: #3b5145;
-  }
-}
