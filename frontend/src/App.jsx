@@ -46,10 +46,46 @@ function Layout() { return <><SiteHeader/><main><Outlet/></main><Footer/></>; }
 function PageIntro({eyebrow,title,description}) { return <section className="page-intro"><div className="container"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{description}</p></div></section>; }
 function SectionTitle({eyebrow,title,description,center=false}) { return <div className={center?'section-title center':'section-title'}><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{description&&<p>{description}</p>}</div>; }
 function Alert({message,type='success'}) { return message?<div className={`alert ${type}`}>{message}</div>:null; }
-function useLoad(path, fallback=[]) {
-   const [data,setData]=useState(fallback);
-   useEffect(()=>{api(path).then(setData).catch(()=>setData(fallback));},[path]);
-   return data;
+function useLoad(path, fallback = []) {
+  const [data, setData] = useState(fallback);
+
+  useEffect(() => {
+    let active = true;
+
+    api(path)
+      .then((result) => {
+        let list = [];
+
+        if (Array.isArray(result)) {
+          list = result;
+        } else if (Array.isArray(result?.data)) {
+          list = result.data;
+        } else if (Array.isArray(result?.courses)) {
+          list = result.courses;
+        } else if (Array.isArray(result?.announcements)) {
+          list = result.announcements;
+        } else if (Array.isArray(result?.team)) {
+          list = result.team;
+        }
+
+        if (active) {
+          setData(list);
+        }
+      })
+      .catch((error) => {
+        console.error(`Error loading ${path}:`, error);
+
+        if (active) {
+          setData(fallback);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [path]);
+
+  return data;
 }
 
 function Home() {
